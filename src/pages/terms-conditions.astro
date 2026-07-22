@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+
+const terms = [
+  "The program runs for 4 to 8 weeks consecutively, then a week is added to cater for any missed lesson, so after the 9th week the program expires.",
+  "Each session goes for at least 90 minutes and not more than 2 hours.",
+  "The client must always keep time as agreed for the session.",
+  "Payment must be done a day before the session starts to allow the counsellor to plan.",
+  "In case the client is paying in installments, the last installment must be paid before the fourth session.",
+  "Money back guarantee: any payment towards the services can only be refunded within 24 hours, and only if the services have not started — 10% is deducted as an inconvenience cost.",
+  "All exercises given must be done for better results.",
+  "All parties must maintain good conduct and respect.",
+];
+---
+
+<BaseLayout
+  title="Terms & Conditions | Faith Njogu"
+  description="Terms and conditions for coaching and counseling sessions with Faith Njogu Global."
+>
+  <section class="py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange mb-3">Legal</p>
+      <h1 class="font-heading text-4xl font-semibold mb-8">Terms and Conditions</h1>
+      <ul class="space-y-4">
+        {terms.map((term) => (
+          <li class="flex gap-3 items-start">
+            <Icon name="check" class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
+            <span class="text-brand-body leading-relaxed">{term}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

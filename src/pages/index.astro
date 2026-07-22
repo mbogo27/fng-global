@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import SectionKicker from "../components/SectionKicker.astro";
+import Icon from "../components/Icon.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ProgramCard from "../components/ProgramCard.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
+import WhyChooseSection from "../components/WhyChooseSection.astro";
+import FaqSection from "../components/FaqSection.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import StatsBar from "../components/StatsBar.astro";
+import { services } from "../data/services";
+import { programs } from "../data/programs";
+import { homeStats } from "../data/testimonials";
+import { site, asSeenOn } from "../data/site";
+
+const homeFaqs = [
+  {
+    q: "What is Relationship Coaching?",
+    a: "Relationship coaching is a life coaching specialization that helps people find greater fulfillment in their personal relationships. A relationship coach can help you set relationship goals, understand your current partnership, thrive inside your marriage, or take your long-term romance to the next level.",
+  },
+  {
+    q: "What is the difference between relationship coaching and marriage counseling?",
+    a: "Marriage counseling is a past-focused discipline in which the counselor identifies the reasons for the client's feelings and behaviors. In relationship coaching, we focus on the future, because no matter what happened in the past, you can make it better and learn to love, respect, and appreciate each other.",
+  },
+  {
+    q: "How often will we meet our relationship coach?",
+    a: "Most clients want to see results quickly. However, we believe in a sustainable process rather than a short, unsustainable one, so we structure the program into sessions with gaps in between to help you incorporate the learning into daily life.",
+  },
+  {
+    q: "What is the Magnetize Your Love coaching program?",
+    a: "Magnetize Your Love is an 8-week online relationship coaching program that provides step-by-step solutions to fix your relationship problems so you can reignite your love once again.",
+  },
+  {
+    q: "Do we need to commit to a certain number of relationship coaching sessions?",
+    a: "No, you don't. In many relationship coaching arrangements, you may be asked to commit to a set number of sessions, but Faith works with you to find a pace that fits your needs.",
+  },
+  {
+    q: "What if I don't live in Nairobi?",
+    a: "For clients who do not live close to Nairobi, we organize virtual sessions via Zoom. You'll get access to the video recording after the session for future reference. For those within Nairobi, we organize face-to-face sessions.",
+  },
+];
+---
+
+<BaseLayout
+  title="Marriage Counselor & Relationship Coach in Nairobi, Kenya | Faith Njogu"
+  description="Faith Njogu is a certified marriage counselor and relationship coach in Nairobi, Kenya. Book personalized coaching to reignite love, resolve conflict, and build a thriving relationship."
+>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={site.heroImage} alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/85 via-brand-ink/55 to-transparent"></div>
+    </div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-32 md:py-44">
+      <div class="max-w-xl">
+        <h1 class="font-heading text-4xl md:text-6xl font-semibold text-white leading-tight">
+          Rediscover Fulfillment in Your Relationship
+        </h1>
+        <p class="mt-6 text-white/85 text-lg">
+          Bring back excitement, intimacy, and lasting joy in your relationship with Nairobi's trusted marriage
+          counselor and relationship coach.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <Button href="/contact" variant="primary">Start Your Journey</Button>
+          <Button href="/services" variant="ghost-light">View Our Services</Button>
+        </div>
+      </div>
+    </div>
+    <div class="relative border-t border-white/10 bg-black/20 backdrop-blur-sm">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap gap-x-10 gap-y-3 justify-center md:justify-start">
+        <span class="flex items-center gap-2 text-sm text-white/90 font-heading font-medium">🎓 Certified Expertise</span>
+        <span class="flex items-center gap-2 text-sm text-white/90 font-heading font-medium">💬 Personalized Coaching</span>
+        <span class="flex items-center gap-2 text-sm text-white/90 font-heading font-medium">🌍 Recognized Voice</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="rounded-3xl overflow-hidden">
+        <img
+          src="/images/IMG_20211023_145026-1-768x865.jpg.jpeg"
+          alt="Faith Njogu, marriage counselor and relationship coach"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div>
+        <SectionKicker text="Who Is Faith Njogu?" align="left" />
+        <h2 class="font-heading text-3xl md:text-4xl font-semibold mb-5">Personalized Coaching to Help You Thrive</h2>
+        <p class="text-brand-body leading-relaxed mb-4">
+          Faith Njogu is a certified marriage counselor and relationship coach based in Nairobi, Kenya. Drawing on
+          years of counseling experience, she empowers individuals and couples to overcome conflict, strengthen
+          their bonds, and rediscover intimacy and excitement in their lives together.
+        </p>
+        <p class="text-brand-body leading-relaxed mb-6">
+          Faith's optimistic, goal-oriented approach combines practical tools and inspiring mentorship — whether
+          through one-on-one sessions, online programs, or group coaching — to help you rekindle love, enhance
+          communication, and build lasting connection wherever you are.
+        </p>
+        <div class="flex items-center gap-8 mb-6">
+          {asSeenOn.map((brand) => (
+            <img src={brand.logo} alt={brand.name} class="h-8 w-auto object-contain opacity-80" />
+          ))}
+        </div>
+        <Button href="/about" variant="outline">Learn More</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-light">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <SectionKicker text="Tailored Services to Nurture Every Stage of Love" />
+        <h2 class="font-heading text-3xl md:text-4xl font-semibold">Our Coaching Solutions</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {services.slice(0, 3).map((service) => <ServiceCard service={service} />)}
+      </div>
+      <div class="text-center mt-10">
+        <Button href="/services" variant="primary">View All Services</Button>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseSection />
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <SectionKicker text="Our Programs" />
+        <h2 class="font-heading text-3xl md:text-4xl font-semibold">Focused, Impactful Coaching Experiences</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        {programs.map((program) => <ProgramCard program={program} />)}
+      </div>
+    </div>
+  </section>
+
+  <TestimonialsSection class="bg-brand-light" />
+
+  <section class="py-16 bg-brand-purple-darker">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <StatsBar stats={homeStats} />
+    </div>
+  </section>
+
+  <FaqSection faqs={homeFaqs} />
+
+  <CtaBanner />
+</BaseLayout>

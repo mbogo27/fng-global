@@ -1,0 +1,152 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import TestimonialsSection from "../../components/TestimonialsSection.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import Icon from "../../components/Icon.astro";
+import Button from "../../components/Button.astro";
+import { programs } from "../../data/programs";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return programs.map((program) => ({
+    params: { slug: program.slug },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+---
+
+<BaseLayout title={program.metaTitle} description={program.metaDescription}>
+  <InnerHero
+    kicker={program.heroKicker}
+    title={program.heroTitle}
+    subtitle={program.heroSubtitle}
+    image={site.serviceHeroImage}
+    ctaLabel="Get Started"
+    ctaHref="#enroll"
+  />
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-heading text-3xl font-semibold mb-6">{program.introHeading}</h2>
+        <div class="space-y-5 text-brand-body leading-relaxed mb-8">
+          {program.introParagraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          {program.highlights.map((h) => (
+            <div class="flex items-center gap-2 text-sm font-heading font-medium text-brand-ink">
+              <Icon name="check" class="w-5 h-5 text-brand-orange shrink-0" />
+              {h}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="rounded-3xl overflow-hidden bg-brand-light">
+        <img src={program.cardImage} alt={program.navTitle} class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-light">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-3xl md:text-4xl font-semibold text-center mb-3">{program.whoForHeading}</h2>
+      <p class="text-brand-body text-center max-w-2xl mx-auto mb-10">{program.whoForIntro}</p>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        {program.whoFor.map((w) => (
+          <li class="flex gap-3 items-start bg-white rounded-xl border border-brand-line p-4">
+            <Icon name="check" class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
+            <span class="text-sm text-brand-body">{w}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-3xl md:text-4xl font-semibold text-center mb-12">{program.curriculumHeading}</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {program.curriculum.map((c) => (
+          <div class="bg-white rounded-xl border border-brand-line p-6">
+            <h3 class="font-heading font-semibold text-brand-purple-dark mb-2 text-sm">{c.title}</h3>
+            <p class="text-sm text-brand-body leading-relaxed">{c.text}</p>
+          </div>
+        ))}
+      </div>
+
+      {program.bonuses && (
+        <div class="mt-10">
+          <h3 class="font-heading text-xl font-semibold text-center mb-6">Included Bonuses</h3>
+          <div class="grid sm:grid-cols-3 gap-6">
+            {program.bonuses.map((b) => (
+              <div class="bg-brand-light rounded-xl border border-brand-line p-6">
+                <h4 class="font-heading font-semibold text-brand-purple-dark mb-2 text-sm">{b.title}</h4>
+                <p class="text-sm text-brand-body leading-relaxed">{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={site.heroImage} alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-brand-purple-darker/85"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 text-center text-white">
+      <h2 class="font-heading text-3xl md:text-4xl font-semibold text-white mb-4">{program.midCtaHeading}</h2>
+      <p class="text-white/85 mb-4">{program.midCtaText}</p>
+      {program.price && <p class="font-heading font-semibold text-brand-orange mb-6">Investment: {program.price}</p>}
+      <Button href="#enroll" variant="primary">Start Your Journey</Button>
+    </div>
+  </section>
+
+  <TestimonialsSection />
+
+  <section class="py-20 bg-brand-purple">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="rounded-3xl overflow-hidden bg-[#e8894a] aspect-[4/5] max-w-md mx-auto lg:mx-0">
+        <img src="/images/faith-njogu-marriage-relationship-kenya-1-768x781.jpg.jpeg" alt="Faith Njogu" class="w-full h-full object-cover" />
+      </div>
+      <div>
+        <p class="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange mb-3">Meet Faith Njogu</p>
+        <h2 class="font-heading text-3xl font-semibold text-white mb-5">Your Relationship Transformation Guide</h2>
+        <div class="space-y-4 text-white/85 text-sm leading-relaxed">
+          <p>
+            Faith Njogu is a trusted relationship coach in Kenya with over a decade of experience helping couples
+            and individuals unlock their full potential in love. Blending her background in psychology with
+            real-world relationship expertise, she specializes in bridging emotional gaps, fostering trust, and
+            creating intentional, magnetic connections.
+          </p>
+          <p>
+            What drives Faith is her belief that every relationship can thrive with the right tools and mindset.
+            She's witnessed countless couples shift from "surviving" to "thriving" — all by applying the strategies
+            taught in her programs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection faqs={program.faqs} />
+
+  <section id="enroll" class="py-20 bg-brand-light">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-3xl font-semibold mb-4">{program.closingHeading}</h2>
+      <p class="text-brand-body mb-8">{program.closingText}</p>
+      <div class="bg-white rounded-2xl border border-brand-line p-8 text-left">
+        <p class="text-sm text-brand-body mb-4">
+          Ready to enroll? Call <a href={site.phoneHref} class="text-brand-purple-dark font-semibold">{site.phone}</a>{" "}
+          or email <a href={`mailto:${site.email}`} class="text-brand-purple-dark font-semibold">{site.email}</a>{" "}
+          and mention <strong>{program.navTitle}</strong> to reserve your spot.
+        </p>
+        <Button href="/contact" variant="primary" class="w-full">Enroll Now</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

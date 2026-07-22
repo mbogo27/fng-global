@@ -1,0 +1,72 @@
+---
+import { site, footerNav } from "../data/site";
+import Icon from "./Icon.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-light border-t border-brand-line">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <a href="/" class="inline-block mb-4">
+          <img src={site.logo} alt={site.name} class="h-11 w-auto object-contain" />
+        </a>
+        <p class="text-sm text-brand-body leading-relaxed">
+          Faith Njogu is a highly sought-after relationship coach and marriage counselor in Kenya with
+          a wealth of expertise and experience in guiding individuals and couples navigate the
+          complexities of love and relationships.
+        </p>
+        <div class="flex items-center gap-3 mt-5">
+          {site.social.map((s) => (
+            <a
+              href={s.href}
+              aria-label={s.name}
+              class="w-9 h-9 rounded-full bg-brand-orange/10 text-brand-orange flex items-center justify-center hover:bg-brand-orange hover:text-white transition-colors"
+            >
+              <Icon name={s.name.toLowerCase() as any} class="w-4 h-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-brand-ink mb-4">Company</h3>
+        <ul class="space-y-2.5">
+          {footerNav.company.map((l) => (
+            <li><a href={l.href} class="text-sm text-brand-body hover:text-brand-purple-dark">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-brand-ink mb-4">Services</h3>
+        <ul class="space-y-2.5">
+          {footerNav.services.map((l) => (
+            <li><a href={l.href} class="text-sm text-brand-body hover:text-brand-purple-dark">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-brand-ink mb-4">Address</h3>
+        <ul class="space-y-3 text-sm text-brand-body">
+          <li class="flex gap-2"><Icon name="pin" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" />{site.address}</li>
+          <li class="flex gap-2"><Icon name="phone" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" /><a href={site.phoneHref} class="hover:text-brand-purple-dark">{site.phone}</a></li>
+          <li class="flex gap-2"><Icon name="mail" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" /><a href={`mailto:${site.email}`} class="hover:text-brand-purple-dark">{site.email}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-brand-purple">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/90">
+      <p>Copyright &copy; {year} {site.name}. All rights reserved.</p>
+      <div class="flex gap-4">
+        {footerNav.legal.map((l) => (
+          <a href={l.href} class="hover:text-white">{l.label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

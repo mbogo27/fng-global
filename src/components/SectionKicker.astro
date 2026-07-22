@@ -1,0 +1,15 @@
+---
+type Props = { text: string; align?: "left" | "center"; light?: boolean };
+const { text, align = "center", light = false } = Astro.props;
+---
+
+<p
+  class:list={[
+    "flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] uppercase mb-3",
+    align === "center" ? "justify-center" : "justify-start",
+    light ? "text-white/80" : "text-brand-orange",
+  ]}
+>
+  <span class="text-brand-orange">✦</span>
+  {text}
+</p>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const forms = [
+  {
+    label: "Online Intake & Assessment Form",
+    href: "https://docs.google.com/forms/d/e/1FAIpQLSdx3ReBN8g-cgA1aE2YUJpnloS12Zm2sYdcN5G2pIYcfHYpXg/viewform",
+  },
+  {
+    label: "Individual Therapy Consent Form",
+    href: "https://docs.google.com/forms/d/e/1FAIpQLSfkK40cw2zYz3UjJ4_LwBeib8eHqjprmCjiafR2d2dopBTeMg/viewform",
+  },
+];
+---
+
+<BaseLayout
+  title="Client Forms | Faith Njogu"
+  description="Access Faith Njogu Global's intake, assessment, and consent forms online before your first session."
+>
+  <section class="py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange mb-3">Client Resources</p>
+      <h1 class="font-heading text-4xl font-semibold mb-6">Client Forms</h1>
+      <p class="text-brand-body leading-relaxed mb-4">
+        To ensure you have the best experience, you can access the Faith Njogu Global Intake and Assessment forms
+        online before your first session. Complete the digital version of the Intake and Assessment Form or the
+        Individual Therapy Consent Form through the secure Google Form links below.
+      </p>
+      <p class="text-brand-body leading-relaxed mb-10">
+        Prefer a physical copy for manual entry or record-keeping? Get in touch at
+        <a href={`mailto:${site.email}`} class="text-brand-purple-dark font-semibold">{site.email}</a> and we'll send
+        one over.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold mb-4">Digital Google Forms</h2>
+      <div class="space-y-4">
+        {forms.map((form) => (
+          <a
+            href={form.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between gap-4 bg-brand-light rounded-xl border border-brand-line p-5 hover:border-brand-purple transition-colors"
+          >
+            <span class="font-heading font-medium text-brand-ink">{form.label}</span>
+            <Icon name="arrow-right" class="w-5 h-5 text-brand-orange shrink-0" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

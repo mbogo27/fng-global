@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerHero from "../components/InnerHero.astro";
+import Button from "../components/Button.astro";
+import { aboutStats } from "../data/testimonials";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="About Faith Njogu | Certified Marriage Counselor & Relationship Coach"
+  description="Meet Faith Njogu, a certified marriage counselor and relationship coach in Nairobi, Kenya. Learn her story and why couples trust her to transform their relationships."
+>
+  <InnerHero kicker="About Faith Njogu" title="Transforming Relationships" image={site.heroImage} />
+
+  <section class="py-20 bg-brand-light">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-heading text-3xl md:text-4xl font-semibold mb-6">
+          Marriage Counselor and Relationship Coach
+        </h2>
+      </div>
+      <div>
+        <p class="font-heading font-medium text-brand-ink mb-4">
+          I Help Couples Reignite Love, Resolve Conflict, And Build Thriving, Joy-Filled Relationships.
+        </p>
+        <p class="text-brand-body leading-relaxed">
+          Faith Njogu is a certified marriage mentor and relationship coach in Kenya. She helps individuals and
+          couples reignite love so that they can have more fulfilling relationships. She does this by providing
+          mentoring and coaching services that help them take inspired action and enjoy the best romantic
+          relationships thereafter.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="rounded-3xl overflow-hidden bg-[#e8894a] aspect-[4/5] max-w-md">
+        <img
+          src="/images/faith-njogu-marriage-relationship-kenya-1-768x781.jpg.jpeg"
+          alt="Faith Njogu portrait"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div>
+        <h2 class="font-heading text-3xl font-semibold text-brand-purple-dark mb-6">How It All Started</h2>
+        <div class="space-y-5 text-brand-body leading-relaxed">
+          <p>
+            I was born and raised in central Kenya, then moved to Nairobi after completing my KCSE to study Business
+            Administration. After graduation, I met my husband and we married after two years of dating while still
+            in the honeymoon phase. However, our marriage hit a rough patch when we disagreed about me working — he
+            wanted me to focus on having children first, while I believed we could hire a nanny. This conflict pushed
+            us into a power struggle stage where we fought constantly and felt disconnected from each other.
+          </p>
+          <p>
+            During this difficult time, I sought help from a coach who taught me how to navigate relationship
+            challenges. By applying what I learned, I was able to transform our struggling marriage into a source of
+            joy and excitement. This experience ignited my passion for helping others with their relationships, so I
+            pursued certification as a Marriage Counselor and Relationship Coach, and later as a Master Mentor &
+            Relationship Coach. Now I help men and women reignite love and build more fulfilling relationships.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-purple">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-8 text-center">
+      {aboutStats.map((stat) => (
+        <div>
+          <p class="font-heading text-5xl font-bold text-brand-orange mb-3">{stat.value}</p>
+          <h3 class="font-heading font-semibold text-white mb-2">{stat.label}</h3>
+          <p class="text-white/80 text-sm leading-relaxed">{stat.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-heading text-3xl font-semibold mb-6">Why Work With Me</h2>
+        <div class="space-y-5 text-brand-body leading-relaxed mb-8">
+          <p>
+            I don't just teach relationship principles — I've lived them. My own marriage went from the brink of
+            collapse to becoming a source of deep joy and connection. I understand the pain of feeling unheard and
+            the fear that love might be slipping away. As a certified Master Mentor & Relationship Coach, I combine
+            professional expertise with the authenticity that comes from walking this journey myself.
+          </p>
+          <p>
+            When you work with me, you're getting a coach who is genuinely invested in your relationship's success.
+            I provide a safe, judgment-free space where you can gain practical, proven strategies that create
+            lasting change. Whether you're the only one trying or both partners are committed, I'll meet you where
+            you are and guide you step-by-step toward the loving, fulfilling relationship you deserve.
+          </p>
+        </div>
+        <Button href="/contact" variant="primary">Get Started</Button>
+      </div>
+      <div class="rounded-3xl overflow-hidden">
+        <img
+          src="/images/IMG_20211023_145026-1-768x865.jpg.jpeg"
+          alt="Faith Njogu"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

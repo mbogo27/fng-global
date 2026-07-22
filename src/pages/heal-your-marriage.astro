@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
+import { site } from "../data/site";
+
+const struggles = [
+  "Constant arguments that leave you exhausted",
+  "Feeling like roommates instead of partners",
+  "Emotional distance and loneliness in your marriage",
+  "Broken trust from infidelity or repeated hurts",
+  "Feeling unheard, unappreciated, or misunderstood",
+  "Stress and personal struggles spilling into your relationship",
+];
+
+const outcomes = [
+  "Renewed emotional intimacy and closeness",
+  "Practical tools to communicate without fighting",
+  "A clear, structured way to rebuild trust — even after betrayal",
+  "Greater peace, respect, and joy in your daily life together",
+  "Confidence that your marriage can not only survive, but truly thrive",
+];
+---
+
+<BaseLayout
+  title="Heal Your Marriage, Heal Your Heart | Faith Njogu"
+  description="A private, confidential session with Faith Njogu to restore trust, rediscover emotional connection, and bring peace back into your marriage."
+>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={site.heroImage} alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/85 via-brand-ink/60 to-transparent"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-28 md:py-36 text-center">
+      <h1 class="font-heading text-4xl md:text-5xl font-semibold text-white mb-5">
+        Heal Your Marriage. Heal Your Heart.
+      </h1>
+      <p class="text-white/85 text-lg mb-8">
+        Restore trust, rediscover emotional connection, and bring peace back into your relationship. In a safe,
+        confidential space, you'll learn practical tools to communicate deeply, heal old wounds, and build the
+        loving marriage you both deserve.
+      </p>
+      <Button href="#book" variant="primary">Book Your Private Session Now</Button>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-3xl font-semibold mb-8">Are You Struggling in Silence?</h2>
+      <p class="text-brand-body leading-relaxed mb-8">
+        Many couples feel trapped in the same painful cycles, wondering if things will ever get better. You don't
+        have to carry this heaviness alone — there is a clear path forward when you have the right guidance.
+      </p>
+      <ul class="grid sm:grid-cols-2 gap-4 text-left">
+        {struggles.map((s) => (
+          <li class="flex gap-3 items-start bg-brand-light rounded-xl border border-brand-line p-4">
+            <Icon name="check" class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
+            <span class="text-sm text-brand-body">{s}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-purple">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center text-white">
+      <h2 class="font-heading text-3xl font-semibold text-white mb-6">There Is Hope. There Is Help.</h2>
+      <p class="text-white/85 leading-relaxed mb-8">
+        You don't have to figure this out on your own. In our private sessions, couples and individuals are guided
+        step-by-step to break destructive patterns and rebuild a strong foundation of trust and understanding. With
+        proven methods and compassionate support, most clients start feeling relief and connection within the first
+        few sessions.
+      </p>
+      <ul class="grid sm:grid-cols-2 gap-4 text-left">
+        {outcomes.map((o) => (
+          <li class="flex gap-3 items-start bg-white/10 rounded-xl p-4">
+            <Icon name="check" class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
+            <span class="text-sm text-white/90">{o}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <TestimonialsSection />
+
+  <section id="book" class="py-20 bg-brand-light">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-3xl font-semibold mb-4">Take the First Step Toward Healing Today</h2>
+      <p class="text-brand-body leading-relaxed mb-8">
+        From pain and distance to genuine connection, understanding, and peace — it all starts with one confidential
+        conversation. Reach out below and Faith will personally get back to you within a few hours.
+      </p>
+      <div class="bg-white rounded-2xl border border-brand-line p-8">
+        <ul class="space-y-4 mb-6 text-left">
+          <li class="flex items-center gap-3">
+            <Icon name="phone" class="w-4 h-4 text-brand-orange" />
+            <a href={site.phoneHref} class="font-heading font-medium text-brand-ink">{site.phone}</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon name="mail" class="w-4 h-4 text-brand-orange" />
+            <a href={`mailto:${site.email}`} class="font-heading font-medium text-brand-ink">{site.email}</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon name="pin" class="w-4 h-4 text-brand-orange" />
+            <span class="font-heading font-medium text-brand-ink">{site.address}</span>
+          </li>
+        </ul>
+        <Button href="/contact" variant="primary" class="w-full">Book Your Private Session</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

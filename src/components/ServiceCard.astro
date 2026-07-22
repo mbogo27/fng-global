@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import type { Service } from "../data/services";
+
+type Props = { service: Service };
+const { service } = Astro.props;
+---
+
+<a
+  href={`/services/${service.slug}`}
+  class="group block bg-white rounded-2xl border border-brand-line overflow-hidden hover:shadow-lg transition-shadow"
+>
+  <div class="aspect-[4/3] overflow-hidden">
+    <img
+      src={service.cardImage}
+      alt={service.navTitle}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+    />
+  </div>
+  <div class="p-6">
+    <h3 class="font-heading text-lg font-semibold text-brand-purple-dark mb-2">{service.navTitle}</h3>
+    <p class="text-sm text-brand-body leading-relaxed mb-4">{service.cardTagline}</p>
+    <span class="inline-flex items-center gap-1 text-sm font-heading font-semibold text-brand-orange">
+      View Service <Icon name="arrow-right" class="w-4 h-4" />
+    </span>
+  </div>
+</a>

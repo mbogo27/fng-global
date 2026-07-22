@@ -1,0 +1,35 @@
+---
+import { testimonials } from "../data/testimonials";
+import SectionKicker from "./SectionKicker.astro";
+import Icon from "./Icon.astro";
+
+type Props = { class?: string };
+const { class: className = "" } = Astro.props;
+---
+
+<section class={`py-20 ${className}`}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+    <SectionKicker text="Testimonials" />
+    <h2 class="font-heading text-3xl md:text-4xl font-semibold mb-12">What Clients Are Saying</h2>
+    <div class="grid sm:grid-cols-2 gap-6 text-left">
+      {testimonials.map((t) => (
+        <div class="bg-white rounded-2xl border border-brand-line p-7 shadow-sm">
+          <Icon name="quote" class="w-8 h-6 text-brand-orange/40 mb-3" />
+          <p class="text-brand-body leading-relaxed mb-6">{t.quote}</p>
+          <div class="flex items-center gap-3">
+            <img src={t.avatar} alt={t.name} class="w-11 h-11 rounded-full object-cover" />
+            <div>
+              <p class="font-heading font-semibold text-brand-ink text-sm">{t.name}</p>
+              <div class="flex items-center gap-1 mt-0.5">
+                {Array.from({ length: t.rating }).map(() => (
+                  <Icon name="star" class="w-3.5 h-3.5 text-brand-orange" />
+                ))}
+                <Icon name="google" class="w-3.5 h-3.5 ml-1" />
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

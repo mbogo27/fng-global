@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import type { Program } from "../data/programs";
+
+type Props = { program: Program };
+const { program } = Astro.props;
+---
+
+<a
+  href={`/programs/${program.slug}`}
+  class="group block bg-white rounded-2xl border border-brand-line overflow-hidden hover:shadow-lg transition-shadow"
+>
+  <div class="aspect-[16/10] overflow-hidden bg-brand-light">
+    <img
+      src={program.cardImage}
+      alt={program.navTitle}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+    />
+  </div>
+  <div class="p-7">
+    <h3 class="font-heading text-xl font-semibold text-brand-purple-dark mb-2">{program.navTitle}</h3>
+    <p class="text-sm text-brand-body leading-relaxed mb-4">{program.cardTagline}</p>
+    <span class="inline-flex items-center gap-1 text-sm font-heading font-semibold text-brand-orange">
+      Learn More <Icon name="arrow-right" class="w-4 h-4" />
+    </span>
+  </div>
+</a>

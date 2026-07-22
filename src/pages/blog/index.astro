@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+import { site } from "../../data/site";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout
+  title="Relationship Blog | Faith Njogu"
+  description="Practical, faith-grounded relationship advice for Kenyan couples — communication, conflict management, and understanding men and women in relationships."
+>
+  <InnerHero
+    kicker="Insights"
+    title="Relationship Blog"
+    subtitle="Take the first step toward a more passionate and fulfilling relationship with Faith Njogu's expert coaching."
+    image={site.heroImage}
+    ctaLabel="Get Started"
+    ctaHref="/contact"
+  />
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {posts.map((post) => (
+          <BlogCard
+            slug={post.id}
+            title={post.data.title}
+            description={post.data.description}
+            category={post.data.category}
+            date={post.data.date}
+            isQA={Boolean(post.data.question)}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

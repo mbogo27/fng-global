@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Privacy Policy | Faith Njogu"
+  description="How Faith Njogu Global collects, uses, and protects your personal information."
+>
+  <section class="py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 prose-body text-brand-body">
+      <p class="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange mb-3">Legal</p>
+      <h1 class="font-heading text-4xl font-semibold mb-8 text-brand-ink">Privacy Policy</h1>
+
+      <p>
+        Faith Njogu Global (“we,” “us,” or “our”) respects your privacy and is committed to protecting the personal
+        information you share with us through {site.url}, our contact and enquiry forms, client intake forms, and
+        coaching or counseling sessions.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold text-brand-ink mt-8 mb-3">Information We Collect</h2>
+      <p>
+        When you contact us, book a session, or complete an intake form, we may collect your name, phone number,
+        email address, and information you choose to share about your relationship or personal circumstances. This
+        information is provided voluntarily by you.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold text-brand-ink mt-8 mb-3">How We Use Your Information</h2>
+      <p>
+        We use the information you provide to respond to enquiries, schedule and conduct coaching or counseling
+        sessions, and communicate with you about your program. We do not sell or rent your personal information to
+        third parties.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold text-brand-ink mt-8 mb-3">Confidentiality of Sessions</h2>
+      <p>
+        Everything discussed in coaching and counseling sessions is treated as strictly confidential, in line with
+        professional counseling ethics. Information shared during sessions is never disclosed to third parties
+        unless required by law or where there is a risk of harm to yourself or others.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold text-brand-ink mt-8 mb-3">Third-Party Services</h2>
+      <p>
+        Our client intake and consent forms are hosted on Google Forms, and are subject to Google's own privacy
+        practices. We recommend reviewing Google's privacy policy for details on how they handle submitted data.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold text-brand-ink mt-8 mb-3">Data Retention</h2>
+      <p>
+        We retain client information only for as long as necessary to provide our services and meet professional
+        record-keeping obligations. You may request that your information be updated or deleted at any time.
+      </p>
+
+      <h2 class="font-heading text-xl font-semibold text-brand-ink mt-8 mb-3">Contact Us</h2>
+      <p>
+        If you have questions about this privacy policy or how your information is handled, please contact us at
+        <a href={`mailto:${site.email}`} class="text-brand-purple-dark font-semibold"> {site.email}</a> or call
+        <a href={site.phoneHref} class="text-brand-purple-dark font-semibold"> {site.phone}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

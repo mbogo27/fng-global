@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  --color-brand-purple: #9372db;
+  --color-brand-purple-dark: #6d4fc0;
+  --color-brand-purple-darker: #52369a;
+  --color-brand-orange: #f7941e;
+  --color-brand-orange-dark: #dd7d09;
+  --color-brand-ink: #2f2b3a;
+  --color-brand-body: #4b4658;
+  --color-brand-light: #f7f5fc;
+  --color-brand-line: #e7e1f5;
+
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-brand-body);
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+    color: var(--color-brand-ink);
+  }
+
+  .prose-body p {
+    margin-bottom: 1.25em;
+    line-height: 1.75;
+  }
+
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
