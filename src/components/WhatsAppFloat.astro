@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+import { whatsappLink } from "../lib/whatsapp";
+
+type Props = { message?: string };
+
+const { message = "Hi Faith, I'm reaching out from your website and would like to talk." } = Astro.props;
+const href = whatsappLink(message);
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Faith on WhatsApp"
+  class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:bg-[#1DA851] transition-colors"
+>
+  <Icon name="whatsapp" class="w-7 h-7" />
+</a>

@@ -7,6 +7,7 @@ export const site = {
   url: "https://faithnjogu.com",
   phone: "0720 399 323",
   phoneHref: "tel:+254720399323",
+  whatsapp: "254720399323",
   email: "info@faithnjogu.com",
   address: "Nairobi Hazina Towers, 16th Floor, Room 1",
   logo: "/images/faith-njogu-logo-4.png",
@@ -43,6 +44,7 @@ export const mainNav = [
       { label: "Spicy Love Masterclass", href: "/programs/spicy-love-masterclass" },
     ],
   },
+  { label: "Assessment", href: "/assessment" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
@@ -55,6 +57,9 @@ export const footerNav = {
     { label: "Programs", href: "/programs" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
+    { label: "Free Assessment", href: "/assessment" },
+    { label: "Ask Faith", href: "/ask-faith" },
+    { label: "Free Guide", href: "/resources/5-signs-your-marriage-needs-support" },
   ],
   services: [
     { label: "Marriage Counseling", href: "/services/marriage-counseling" },

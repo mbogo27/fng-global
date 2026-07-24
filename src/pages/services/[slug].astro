@@ -65,5 +65,10 @@ const { service } = Astro.props;
   <TestimonialsSection />
   <WhyChooseSection />
   <FaqSection faqs={service.faqs} />
-  <CtaBanner heading={service.closingHeading} text={service.closingText} ctaLabel={service.closingCta} />
+  <CtaBanner
+    heading={service.closingHeading}
+    text={service.closingText}
+    ctaLabel={service.closingCta}
+    whatsappMessage={`Hi Faith, I'm interested in ${service.navTitle} and would like to book a session.`}
+  />
 </BaseLayout>

@@ -1,8 +1,10 @@
 ---
 import { site, footerNav } from "../data/site";
 import Icon from "./Icon.astro";
+import { whatsappLink } from "../lib/whatsapp";
 
 const year = new Date().getFullYear();
+const waHref = whatsappLink("Hi Faith, I'm reaching out from your website and would like to talk.");
 ---
 
 <footer class="bg-brand-light border-t border-brand-line">
@@ -53,6 +55,7 @@ const year = new Date().getFullYear();
         <ul class="space-y-3 text-sm text-brand-body">
           <li class="flex gap-2"><Icon name="pin" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" />{site.address}</li>
           <li class="flex gap-2"><Icon name="phone" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" /><a href={site.phoneHref} class="hover:text-brand-purple-dark">{site.phone}</a></li>
+          <li class="flex gap-2"><Icon name="whatsapp" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" /><a href={waHref} target="_blank" rel="noopener noreferrer" class="hover:text-brand-purple-dark">WhatsApp Faith</a></li>
           <li class="flex gap-2"><Icon name="mail" class="w-4 h-4 mt-0.5 text-brand-orange shrink-0" /><a href={`mailto:${site.email}`} class="hover:text-brand-purple-dark">{site.email}</a></li>
         </ul>
       </div>

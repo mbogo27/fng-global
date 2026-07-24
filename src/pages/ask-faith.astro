@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const recentQA = [
+  { title: "My Spouse Refuses to Go to Counseling — What Can I Do?", href: "/blog/spouse-wont-come-to-counseling" },
+  { title: "Money Is Destroying Our Marriage — Where Do We Even Start?", href: "/blog/money-arguments-marriage" },
+  { title: "Can I Ever Trust My Partner Again After They Lied to Me?", href: "/blog/rebuilding-trust-after-a-lie" },
+];
+---
+
+<BaseLayout
+  title="Ask Faith a Question | Faith Njogu"
+  description="Have a question about your relationship or marriage? Ask Faith Njogu directly. Real questions may be featured, anonymously, as future Ask Faith posts."
+  whatsappMessage="Hi Faith, I have a question about my relationship I'd like to ask you."
+>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={site.heroImage} alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/90 via-brand-ink/70 to-brand-ink/40"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
+      <p class="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-white/80 mb-4">Ask Faith</p>
+      <h1 class="font-heading text-4xl md:text-5xl font-semibold text-white mb-5">
+        What's Going On In Your Relationship?
+      </h1>
+      <p class="text-white/85 text-lg">
+        Ask a real question, get a real answer from Faith. You don't need a polished paragraph &mdash; just tell her
+        what's actually happening.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-3 bg-brand-light rounded-3xl p-8 md:p-10 border border-brand-line">
+        <h2 class="font-heading text-2xl font-semibold mb-2">Ask Your Question</h2>
+        <p class="text-sm text-brand-body mb-6">
+          Faith personally reads every question. Choose WhatsApp for the fastest, most personal reply.
+        </p>
+        <form id="ask-form" class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-brand-ink mb-1.5">Your Name (or how you'd like to be referred to)</label>
+            <input id="name" name="name" type="text" required placeholder="e.g. A reader from Nairobi" class="w-full rounded-lg border border-brand-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple" />
+          </div>
+          <div>
+            <label for="question" class="block text-sm font-medium text-brand-ink mb-1.5">What's going on?</label>
+            <textarea id="question" name="question" rows="6" required placeholder="Tell Faith what you're struggling with..." class="w-full rounded-lg border border-brand-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple"></textarea>
+          </div>
+          <label class="flex items-start gap-3 text-sm text-brand-body">
+            <input id="consent" name="consent" type="checkbox" class="mt-1 w-4 h-4 rounded border-brand-line text-brand-purple focus:ring-brand-purple" />
+            <span>
+              It's okay to anonymously feature my question and Faith's answer as a future "Ask Faith" blog post. My
+              name and identifying details will never be used.
+            </span>
+          </label>
+          <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <button
+              id="send-whatsapp"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-[#1DA851] transition-colors"
+            >
+              <Icon name="whatsapp" class="w-4 h-4" />
+              Send on WhatsApp
+            </button>
+            <button
+              id="send-email"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-ink text-brand-ink px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-brand-ink hover:text-white transition-colors"
+            >
+              <Icon name="mail" class="w-4 h-4" />
+              Send by Email
+            </button>
+          </div>
+          <p id="form-warning" class="text-sm text-brand-orange-dark hidden">Please fill in your name and question first.</p>
+          <p class="text-xs text-brand-body/70 text-center pt-1">
+            WhatsApp opens with your question pre-filled to {site.phone}. Email opens your mail app addressed to {site.email}.
+          </p>
+        </form>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="font-heading text-xl font-semibold mb-5">Recently Answered</h3>
+        <ul class="space-y-4">
+          {recentQA.map((qa) => (
+            <li>
+              <a href={qa.href} class="block bg-white rounded-xl border border-brand-line p-5 hover:border-brand-purple transition-colors">
+                <Icon name="quote" class="w-6 h-5 text-brand-orange/50 mb-2" />
+                <span class="text-sm font-heading font-medium text-brand-ink">{qa.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/blog" class="inline-flex items-center gap-2 mt-6 text-sm font-heading font-semibold text-brand-purple-dark hover:text-brand-purple">
+          Browse All Q&amp;A Posts
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ whatsappNumber: site.whatsapp, email: site.email }}>
+  const form = document.getElementById("ask-form");
+  const warning = document.getElementById("form-warning");
+
+  function getPayload() {
+    const name = document.getElementById("name").value.trim();
+    const question = document.getElementById("question").value.trim();
+    const consent = document.getElementById("consent").checked;
+    if (!name || !question) {
+      warning.classList.remove("hidden");
+      return null;
+    }
+    warning.classList.add("hidden");
+    return { name, question, consent };
+  }
+
+  function buildMessage({ name, question, consent }) {
+    return [
+      "Hi Faith, I'd like to ask a question through your website.",
+      "",
+      `Name: ${name}`,
+      `Question: ${question}`,
+      "",
+      consent
+        ? "It's okay to anonymously feature this as a future Ask Faith blog post."
+        : "Please keep this private, not for a blog post.",
+    ].join("\n");
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const payload = getPayload();
+    if (!payload) return;
+    const message = buildMessage(payload);
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+  });
+
+  document.getElementById("send-email").addEventListener("click", () => {
+    const payload = getPayload();
+    if (!payload) return;
+    const message = buildMessage(payload);
+    const subject = encodeURIComponent(`Ask Faith: question from ${payload.name}`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+  });
+</script>

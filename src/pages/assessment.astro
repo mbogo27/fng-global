@@ -1,0 +1,442 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const pillars = [
+  { id: "communication", label: "Communication", color: "bg-brand-purple" },
+  { id: "trust", label: "Trust", color: "bg-brand-orange" },
+  { id: "intimacy", label: "Intimacy & Connection", color: "bg-brand-purple-dark" },
+  { id: "conflict", label: "Conflict Resolution", color: "bg-brand-orange-dark" },
+  { id: "money", label: "Money & Family", color: "bg-brand-purple-darker" },
+];
+
+const questions = [
+  { id: "q1", pillar: "communication", text: "We can talk about difficult topics without it turning into a shouting match." },
+  { id: "q2", pillar: "communication", text: "I feel truly listened to when I share how I feel." },
+  { id: "q3", pillar: "communication", text: "We check in with each other regularly about how we're really doing." },
+  { id: "q4", pillar: "trust", text: "I trust my partner's word without needing to double-check." },
+  { id: "q5", pillar: "trust", text: "We're transparent with each other about money, phones, and time spent apart." },
+  { id: "q6", pillar: "trust", text: "When something feels off, I feel safe asking about it directly." },
+  { id: "q7", pillar: "intimacy", text: "We still make time for physical affection, not just logistics." },
+  { id: "q8", pillar: "intimacy", text: "I feel emotionally close to my partner, not just like a co-manager of a household." },
+  { id: "q9", pillar: "intimacy", text: "We have fun together and laugh regularly." },
+  { id: "q10", pillar: "conflict", text: "Our disagreements usually end in resolution, not a repeat of the same old fight." },
+  { id: "q11", pillar: "conflict", text: "We can disagree without name-calling, silent treatment, or walking away for days." },
+  { id: "q12", pillar: "conflict", text: "After a conflict, we're able to reconnect and move forward." },
+  { id: "q13", pillar: "money", text: "We agree on how money should be spent and saved." },
+  { id: "q14", pillar: "money", text: "Extended family involvement in our relationship feels balanced, not overwhelming." },
+  { id: "q15", pillar: "money", text: "We make major financial decisions together, not around each other." },
+];
+
+const options = [
+  { value: 1, label: "Rarely" },
+  { value: 2, label: "Sometimes" },
+  { value: 3, label: "Often" },
+  { value: 4, label: "Always" },
+];
+
+const posts = await getCollection("blog");
+function link(slug: string) {
+  const p = posts.find((post) => post.id === slug);
+  return p ? { title: p.data.title, href: `/blog/${p.id}` } : null;
+}
+
+const pillarResources: Record<string, { title: string; href: string }[]> = {
+  communication: [link("communication-in-relationship"), link("same-argument-over-and-over")].filter(Boolean) as any,
+  trust: [link("rebuilding-trust-after-a-lie")].filter(Boolean) as any,
+  intimacy: [link("feel-like-roommates-rebuilding-intimacy")].filter(Boolean) as any,
+  conflict: [link("conflict-management")].filter(Boolean) as any,
+  money: [link("money-arguments-marriage")].filter(Boolean) as any,
+};
+---
+
+<BaseLayout
+  title="Free Relationship Health Assessment | Faith Njogu"
+  description="Take Faith Njogu's free 2-minute Relationship Health Assessment. Get a personalized breakdown across communication, trust, intimacy, conflict, and money — and a clear next step."
+  whatsappMessage="Hi Faith, I'm about to take the Relationship Health Assessment and had a question first."
+>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={site.heroImage} alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/90 via-brand-ink/70 to-brand-ink/40"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
+      <p class="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-white/80 mb-4">Free 2-Minute Tool</p>
+      <h1 class="font-heading text-4xl md:text-5xl font-semibold text-white mb-5">
+        How Healthy Is Your Relationship, Really?
+      </h1>
+      <p class="text-white/85 text-lg">
+        Answer 15 quick questions across five key areas of a relationship. In two minutes, you'll get an honest
+        picture of what's working, and exactly where to focus first.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+      <!-- QUIZ -->
+      <div id="quiz">
+        <div class="mb-8">
+          <div class="flex justify-between text-xs font-heading font-semibold uppercase tracking-wide text-brand-body/70 mb-2">
+            <span id="step-label">Step 1 of 5</span>
+            <span id="step-pillar-label">Communication</span>
+          </div>
+          <div class="h-2 rounded-full bg-brand-line overflow-hidden">
+            <div id="progress-bar" class="h-full bg-brand-orange rounded-full transition-all duration-300" style="width: 20%"></div>
+          </div>
+        </div>
+
+        {pillars.map((pillar, i) => (
+          <div class="quiz-step" data-step={i} hidden={i !== 0}>
+            <h2 class="font-heading text-2xl font-semibold text-brand-ink mb-8">{pillar.label}</h2>
+            <div class="space-y-8">
+              {questions.filter((q) => q.pillar === pillar.id).map((q, qi) => (
+                <div class="q-block">
+                  <p class="font-heading font-medium text-brand-ink mb-3">
+                    {i * 3 + qi + 1}. {q.text}
+                  </p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {options.map((opt) => (
+                      <label class="cursor-pointer">
+                        <input type="radio" name={q.id} value={opt.value} class="peer sr-only" />
+                        <span class="block text-center text-sm rounded-lg border border-brand-line px-2 py-2.5 text-brand-body peer-checked:bg-brand-purple peer-checked:border-brand-purple peer-checked:text-white transition-colors">
+                          {opt.label}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <p id="step-warning" class="text-sm text-brand-orange-dark mt-6 hidden">
+          Please answer all three questions before continuing.
+        </p>
+
+        <div class="flex justify-between mt-8">
+          <button
+            id="back-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border-2 border-brand-ink text-brand-ink px-6 py-3 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-brand-ink hover:text-white transition-colors invisible"
+          >
+            Back
+          </button>
+          <button
+            id="next-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-orange text-white px-7 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-brand-orange-dark transition-colors"
+          >
+            Next
+            <Icon name="arrow-right" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="results" hidden>
+        <div class="text-center mb-10">
+          <p class="font-heading text-xs font-semibold tracking-[0.2em] uppercase text-brand-orange mb-3">Your Result</p>
+          <h2 id="tier-label" class="font-heading text-3xl md:text-4xl font-semibold text-brand-ink mb-4"></h2>
+          <p id="tier-blurb" class="text-brand-body leading-relaxed max-w-xl mx-auto"></p>
+        </div>
+
+        <div class="rounded-2xl bg-brand-light border border-brand-line p-6 md:p-8 mb-8">
+          <h3 class="font-heading font-semibold text-brand-ink mb-1">Unlock Your Full Breakdown</h3>
+          <p class="text-sm text-brand-body mb-5">
+            See your score across all five areas, and where to focus first &mdash; sent straight to Faith so she
+            already knows your situation when you connect.
+          </p>
+          <div class="space-y-3 mb-4">
+            <label for="lead-name" class="block text-sm font-medium text-brand-ink">Your Name</label>
+            <input
+              id="lead-name"
+              type="text"
+              required
+              placeholder="e.g. Grace"
+              class="w-full rounded-lg border border-brand-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple"
+            />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <button
+              id="unlock-whatsapp"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-[#1DA851] transition-colors"
+            >
+              <Icon name="whatsapp" class="w-4 h-4" />
+              Send via WhatsApp
+            </button>
+            <button
+              id="unlock-email"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-ink text-brand-ink px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-brand-ink hover:text-white transition-colors"
+            >
+              <Icon name="mail" class="w-4 h-4" />
+              Email Me
+            </button>
+          </div>
+          <p id="lead-warning" class="text-sm text-brand-orange-dark mt-3 hidden">Please enter your name first.</p>
+        </div>
+
+        <div class="relative">
+          <div id="breakdown" class="blur-sm pointer-events-none select-none transition-all duration-500">
+            <div id="weakest-card" class="rounded-2xl bg-white border border-brand-line p-6 mb-8">
+              <p class="text-xs font-heading font-semibold tracking-[0.2em] uppercase text-brand-orange mb-2">
+                Your Biggest Opportunity Right Now
+              </p>
+              <h3 id="weakest-label" class="font-heading text-xl font-semibold text-brand-ink mb-3"></h3>
+              <div id="weakest-resources" class="flex flex-col gap-2"></div>
+            </div>
+
+            {pillars.map((pillar) => (
+              <div class="mb-5">
+                <div class="flex justify-between text-sm font-heading font-medium text-brand-ink mb-1.5">
+                  <span>{pillar.label}</span>
+                  <span data-pct={pillar.id}>0%</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-brand-line overflow-hidden">
+                  <div data-bar={pillar.id} class={`h-full ${pillar.color} rounded-full transition-all duration-700`} style="width: 0%"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div id="lock-overlay" class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+            <span class="w-12 h-12 rounded-full bg-white border border-brand-line flex items-center justify-center text-brand-purple mb-3 shadow-sm">
+              <Icon name="lock" class="w-5 h-5" />
+            </span>
+            <p class="text-sm font-heading font-medium text-brand-ink">
+              Enter your name above and choose WhatsApp or Email to unlock your full breakdown
+            </p>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-brand-body/70 mt-8">
+          Want to start over? <button id="restart-btn" type="button" class="text-brand-purple-dark font-semibold underline">Retake the assessment</button>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  define:vars={{
+    pillars,
+    questions,
+    pillarResources,
+    whatsappNumber: site.whatsapp,
+    email: site.email,
+  }}
+>
+  const steps = Array.from(document.querySelectorAll(".quiz-step"));
+  const totalSteps = steps.length;
+  let currentStep = 0;
+
+  const stepLabel = document.getElementById("step-label");
+  const stepPillarLabel = document.getElementById("step-pillar-label");
+  const progressBar = document.getElementById("progress-bar");
+  const backBtn = document.getElementById("back-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const stepWarning = document.getElementById("step-warning");
+  const quiz = document.getElementById("quiz");
+  const results = document.getElementById("results");
+
+  function questionsForStep(stepIndex) {
+    const pillar = pillars[stepIndex].id;
+    return questions.filter((q) => q.pillar === pillar);
+  }
+
+  function isStepAnswered(stepIndex) {
+    return questionsForStep(stepIndex).every(
+      (q) => document.querySelector(`input[name="${q.id}"]:checked`) !== null
+    );
+  }
+
+  function renderStep() {
+    steps.forEach((el, i) => (el.hidden = i !== currentStep));
+    stepLabel.textContent = `Step ${currentStep + 1} of ${totalSteps}`;
+    stepPillarLabel.textContent = pillars[currentStep].label;
+    progressBar.style.width = `${((currentStep + 1) / totalSteps) * 100}%`;
+    backBtn.classList.toggle("invisible", currentStep === 0);
+    nextBtn.innerHTML =
+      currentStep === totalSteps - 1
+        ? "See My Results"
+        : 'Next <svg viewBox="0 0 20 20" fill="none" class="w-4 h-4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    stepWarning.classList.add("hidden");
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (!isStepAnswered(currentStep)) {
+      stepWarning.classList.remove("hidden");
+      return;
+    }
+    if (currentStep < totalSteps - 1) {
+      currentStep += 1;
+      renderStep();
+      quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      showResults();
+    }
+  });
+
+  backBtn.addEventListener("click", () => {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      renderStep();
+      quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  let pillarPct = {};
+  let overallPct = 0;
+  let weakestPillar = pillars[0];
+  let tier = null;
+
+  function tierFor(pct) {
+    if (pct >= 85)
+      return {
+        label: "Thriving",
+        blurb:
+          "Your relationship shows real strength across the board. The work you're both doing is paying off, so keep investing in what's working.",
+      };
+    if (pct >= 65)
+      return {
+        label: "Stable, With Room to Grow",
+        blurb:
+          "Your foundation is solid, but there are specific areas quietly asking for attention before they grow into bigger problems.",
+      };
+    if (pct >= 45)
+      return {
+        label: "Under Strain",
+        blurb:
+          "Your relationship is carrying real weight right now. The good news: the patterns you're stuck in can be learned out of, with the right support.",
+      };
+    return {
+      label: "Needs Support Now",
+      blurb:
+        "You're in real pain, and that's exactly the point where the right support changes everything. You don't have to carry this alone.",
+    };
+  }
+
+  function computeScores() {
+    let overallSum = 0;
+    let overallMax = 0;
+    let minPct = 101;
+
+    pillars.forEach((pillar) => {
+      const pQuestions = questions.filter((q) => q.pillar === pillar.id);
+      let sum = 0;
+      pQuestions.forEach((q) => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        sum += checked ? Number(checked.value) : 0;
+      });
+      const max = pQuestions.length * 4;
+      const pct = Math.round((sum / max) * 100);
+      pillarPct[pillar.id] = pct;
+      overallSum += sum;
+      overallMax += max;
+      if (pct < minPct) {
+        minPct = pct;
+        weakestPillar = pillar;
+      }
+    });
+
+    overallPct = Math.round((overallSum / overallMax) * 100);
+    tier = tierFor(overallPct);
+  }
+
+  function showResults() {
+    computeScores();
+
+    document.getElementById("tier-label").textContent = `${tier.label} (${overallPct}%)`;
+    document.getElementById("tier-blurb").textContent = tier.blurb;
+    document.getElementById("weakest-label").textContent = weakestPillar.label;
+
+    pillars.forEach((pillar) => {
+      const pct = pillarPct[pillar.id];
+      document.querySelector(`[data-pct="${pillar.id}"]`).textContent = `${pct}%`;
+      document.querySelector(`[data-bar="${pillar.id}"]`).style.width = `${pct}%`;
+    });
+
+    const resourcesEl = document.getElementById("weakest-resources");
+    resourcesEl.innerHTML = "";
+    const resources = pillarResources[weakestPillar.id] || [];
+    resources.forEach((r) => {
+      const a = document.createElement("a");
+      a.href = r.href;
+      a.textContent = r.title;
+      a.className = "text-sm text-brand-purple-dark font-semibold underline hover:text-brand-purple";
+      resourcesEl.appendChild(a);
+    });
+
+    quiz.hidden = true;
+    results.hidden = false;
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function buildSummary(name) {
+    const lines = [
+      "Hi Faith, I just completed the Relationship Health Assessment on your website.",
+      "",
+      `Name: ${name}`,
+      `Overall result: ${tier.label} (${overallPct}%)`,
+      "",
+      "Breakdown:",
+      ...pillars.map((p) => `- ${p.label}: ${pillarPct[p.id]}%`),
+      "",
+      `My area needing the most attention: ${weakestPillar.label}`,
+      "I'd like to talk about next steps.",
+    ];
+    return lines.join("\n");
+  }
+
+  function unlockBreakdown() {
+    document.getElementById("breakdown").classList.remove("blur-sm", "pointer-events-none", "select-none");
+    document.getElementById("lock-overlay").remove();
+  }
+
+  const leadNameInput = document.getElementById("lead-name");
+  const leadWarning = document.getElementById("lead-warning");
+
+  function getLeadName() {
+    const name = leadNameInput.value.trim();
+    if (!name) {
+      leadWarning.classList.remove("hidden");
+      leadNameInput.focus();
+      return null;
+    }
+    leadWarning.classList.add("hidden");
+    return name;
+  }
+
+  document.getElementById("unlock-whatsapp").addEventListener("click", () => {
+    const name = getLeadName();
+    if (!name) return;
+    const summary = buildSummary(name);
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`, "_blank", "noopener");
+    unlockBreakdown();
+  });
+
+  document.getElementById("unlock-email").addEventListener("click", () => {
+    const name = getLeadName();
+    if (!name) return;
+    const summary = buildSummary(name);
+    const subject = encodeURIComponent("My Relationship Health Assessment Result");
+    window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(summary)}`;
+    unlockBreakdown();
+  });
+
+  document.getElementById("restart-btn").addEventListener("click", () => {
+    document.querySelectorAll('#quiz input[type="radio"]').forEach((el) => (el.checked = false));
+    currentStep = 0;
+    renderStep();
+    results.hidden = true;
+    quiz.hidden = false;
+    quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  renderStep();
+</script>

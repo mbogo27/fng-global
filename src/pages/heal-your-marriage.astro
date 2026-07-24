@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import Button from "../components/Button.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
 import TestimonialsSection from "../components/TestimonialsSection.astro";
 import { site } from "../data/site";
 
@@ -107,7 +108,11 @@ const outcomes = [
             <span class="font-heading font-medium text-brand-ink">{site.address}</span>
           </li>
         </ul>
-        <Button href="/contact" variant="primary" class="w-full">Book Your Private Session</Button>
+        <WhatsAppButton
+          message="Hi Faith, I'd like to book a private session to heal my marriage."
+          label="Book Your Private Session"
+          class="w-full"
+        />
       </div>
     </div>
   </section>

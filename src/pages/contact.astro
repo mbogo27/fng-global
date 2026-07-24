@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
 import { site } from "../data/site";
 ---
 
@@ -36,7 +37,20 @@ import { site } from "../data/site";
       </div>
 
       <div class="bg-brand-light rounded-3xl p-8 md:p-10 border border-brand-line">
-        <h2 class="font-heading text-2xl font-semibold mb-6">Drop Us a Line</h2>
+        <div class="rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 p-6 mb-8 text-center">
+          <p class="font-heading font-semibold text-brand-ink mb-1">Fastest way to reach Faith</p>
+          <p class="text-sm text-brand-body mb-5">
+            Message her directly on WhatsApp and get a personal reply — no forms, no waiting.
+          </p>
+          <WhatsAppButton
+            message="Hi Faith, I'd like to talk about my relationship and how you can help."
+            label="Chat on WhatsApp"
+            class="w-full"
+          />
+        </div>
+        <p class="text-center text-xs font-heading font-semibold tracking-[0.2em] uppercase text-brand-body/50 mb-6">
+          Or Send a Message
+        </p>
         <form id="contact-form" class="space-y-4">
           <div>
             <label for="name" class="block text-sm font-medium text-brand-ink mb-1.5">Name</label>

@@ -2,15 +2,22 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
 import { site } from "../data/site";
 
 type Props = {
   title: string;
   description: string;
   image?: string;
+  whatsappMessage?: string;
 };
 
-const { title, description, image = "/images/faith-njogu-hero-cover-1-1-2.png" } = Astro.props;
+const {
+  title,
+  description,
+  image = "/images/faith-njogu-hero-cover-1-1-2.png",
+  whatsappMessage = `Hi Faith, I found your website while looking into "${title}" and would like to chat.`,
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, site.url);
 
 const jsonLd = {
@@ -64,5 +71,6 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    <WhatsAppFloat message={whatsappMessage} />
   </body>
 </html>

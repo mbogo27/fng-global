@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+
+const signs = [
+  "You've stopped really talking",
+  "The same argument keeps coming back",
+  "You feel like roommates, not partners",
+  "Trust has a crack in it",
+  "You're both quietly exhausted",
+];
+---
+
+<BaseLayout
+  title="Free Guide: 5 Signs Your Marriage Needs Support | Faith Njogu"
+  description="Download Faith Njogu's free guide, '5 Signs Your Marriage Needs Support', and learn to recognize the early warning signs before they become a crisis."
+  whatsappMessage="Hi Faith, I just grabbed your '5 Signs Your Marriage Needs Support' guide and would like to talk."
+>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={site.heroImage} alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-purple-darker/90 via-brand-purple-dark/70 to-brand-ink/40"></div>
+    </div>
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-white">
+        <p class="font-heading text-xs font-semibold tracking-[0.25em] uppercase text-white/80 mb-4">Free Guide</p>
+        <h1 class="font-heading text-4xl md:text-5xl font-semibold mb-5">5 Signs Your Marriage Needs Support</h1>
+        <p class="text-white/85 text-lg mb-6">
+          A short, honest read to help you recognize the early warning signs &mdash; before they become a crisis.
+          Written by Faith Njogu, straight from years of sessions with real couples.
+        </p>
+        <ul class="space-y-3">
+          {signs.map((s) => (
+            <li class="flex items-center gap-3 text-white/90 text-sm">
+              <Icon name="check" class="w-5 h-5 text-brand-orange shrink-0" />
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 md:p-10 text-brand-ink">
+        <h2 class="font-heading text-2xl font-semibold mb-2">Get the Free Guide</h2>
+        <p class="text-sm text-brand-body mb-6">
+          Enter your name and choose how you'd like it sent &mdash; your download unlocks immediately either way.
+        </p>
+
+        <div id="gate-form">
+          <label for="lead-name" class="block text-sm font-medium text-brand-ink mb-1.5">Your Name</label>
+          <input
+            id="lead-name"
+            type="text"
+            required
+            placeholder="e.g. Grace"
+            class="w-full rounded-lg border border-brand-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple mb-4"
+          />
+          <div class="grid gap-3">
+            <button
+              id="get-whatsapp"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-[#1DA851] transition-colors"
+            >
+              <Icon name="whatsapp" class="w-4 h-4" />
+              Get It via WhatsApp
+            </button>
+            <button
+              id="get-email"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-ink text-brand-ink px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-brand-ink hover:text-white transition-colors"
+            >
+              <Icon name="mail" class="w-4 h-4" />
+              Email It to Me
+            </button>
+          </div>
+          <p id="gate-warning" class="text-sm text-brand-orange-dark mt-3 hidden">Please enter your name first.</p>
+        </div>
+
+        <div id="unlocked" class="hidden text-center">
+          <span class="w-14 h-14 rounded-full bg-brand-purple/10 text-brand-purple flex items-center justify-center mx-auto mb-4">
+            <Icon name="check" class="w-7 h-7" />
+          </span>
+          <p class="font-heading font-semibold text-brand-ink mb-1">You're all set!</p>
+          <p class="text-sm text-brand-body mb-5">Your guide is ready to download below.</p>
+          <a
+            href="/downloads/5-signs-your-marriage-needs-support.pdf"
+            download
+            class="inline-flex items-center justify-center gap-2 w-full rounded-full bg-brand-orange text-white px-6 py-3.5 font-heading text-sm font-semibold uppercase tracking-wide hover:bg-brand-orange-dark transition-colors"
+          >
+            <Icon name="download" class="w-4 h-4" />
+            Download the PDF
+          </a>
+        </div>
+
+        <p class="text-xs text-brand-body/70 text-center mt-5">
+          No spam. Faith will only reach out personally, if you'd like her to.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ whatsappNumber: site.whatsapp, email: site.email }}>
+  const nameInput = document.getElementById("lead-name");
+  const warning = document.getElementById("gate-warning");
+  const gateForm = document.getElementById("gate-form");
+  const unlocked = document.getElementById("unlocked");
+
+  function getName() {
+    const name = nameInput.value.trim();
+    if (!name) {
+      warning.classList.remove("hidden");
+      nameInput.focus();
+      return null;
+    }
+    warning.classList.add("hidden");
+    return name;
+  }
+
+  function reveal() {
+    gateForm.classList.add("hidden");
+    unlocked.classList.remove("hidden");
+  }
+
+  document.getElementById("get-whatsapp").addEventListener("click", () => {
+    const name = getName();
+    if (!name) return;
+    const message = `Hi Faith, I just grabbed your "5 Signs Your Marriage Needs Support" guide. My name is ${name}.`;
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    reveal();
+  });
+
+  document.getElementById("get-email").addEventListener("click", () => {
+    const name = getName();
+    if (!name) return;
+    const subject = encodeURIComponent("I'd like the '5 Signs Your Marriage Needs Support' guide");
+    const body = encodeURIComponent(
+      `Hi Faith, I just grabbed your "5 Signs Your Marriage Needs Support" guide. My name is ${name}.`
+    );
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    reveal();
+  });
+</script>

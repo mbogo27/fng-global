@@ -1,0 +1,35 @@
+---
+import Icon from "./Icon.astro";
+import { whatsappLink } from "../lib/whatsapp";
+
+type Props = {
+  message: string;
+  variant?: "solid-green" | "primary" | "outline" | "ghost-light";
+  label?: string;
+  class?: string;
+};
+
+const {
+  message,
+  variant = "solid-green",
+  label = "Chat on WhatsApp",
+  class: className = "",
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-heading font-semibold text-sm tracking-wide uppercase transition-colors duration-200";
+
+const variants: Record<string, string> = {
+  "solid-green": "bg-[#25D366] text-white hover:bg-[#1DA851]",
+  primary: "bg-brand-orange text-white hover:bg-brand-orange-dark",
+  outline: "border-2 border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-white",
+  "ghost-light": "border-2 border-white text-white hover:bg-white hover:text-brand-ink",
+};
+
+const href = whatsappLink(message);
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class={`${base} ${variants[variant]} ${className}`}>
+  <Icon name="whatsapp" class="w-4 h-4" />
+  {label}
+</a>
